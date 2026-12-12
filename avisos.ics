@@ -439,7 +439,7 @@ DTSTAMP:20261124T000000Z
 DTSTART:20261230T101000Z
 DTEND:20261230T111000Z
 SUMMARY:🎟️ St Stephen’s Basilica + terraço panorâmico
-DESCRIPTION:Interior + cúpula/terraço antes do roteiro de fotos.
+DESCRIPTION:Ingresso combinado comprado (igreja + terraço panorâmico + tesouro)\, 2 adultos\, válido para 30/12. Mostrar o e-mail de bazilikabudapest.hu no celular. Terraço: elevador ou escada até a cúpula — a vist
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ St Stephen’s Basilica + terraço panorâmico
@@ -483,6 +483,19 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🚌 Ônibus Budapeste → Viena (FlixBus)
 TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:st-2027-01-01-belv@europa-app
+DTSTAMP:20261124T000000Z
+DTSTART:20270101T091500Z
+DTEND:20270101T101500Z
+SUMMARY:🎟️ Belvedere Superior — O Beijo\, de Klimt
+DESCRIPTION:Deixe as malas no hotel e vá a pé (~10 min). Entrada com horário marcado (10:15). Foco: "O Beijo" e os outros Klimt no 1º andar\, depois Schiele. Na saída\, fotos do palácio e dos jardins com Viena ao f
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Belvedere Superior — O Beijo\, de Klimt
+TRIGGER:-PT45M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
