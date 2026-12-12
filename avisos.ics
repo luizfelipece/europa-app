@@ -452,7 +452,7 @@ DTSTAMP:20261124T000000Z
 DTSTART:20261230T174000Z
 DTEND:20261230T184000Z
 SUMMARY:🎟️ Cruzeiro noturno no Danúbio
-DESCRIPTION:Parlamento\, pontes e Buda iluminados. Horário deslocado para depois do roteiro de fotos.
+DESCRIPTION:Danube Legend (Legenda) às 18:40 • reserva 5225226 • embarque no píer 7\, Vigadó tér. Mostre o voucher do e-mail no celular.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Cruzeiro noturno no Danúbio
@@ -465,11 +465,24 @@ DTSTAMP:20261124T000000Z
 DTSTART:20261231T074500Z
 DTEND:20261231T084500Z
 SUMMARY:🎟️ Matthias Church — visita interna
-DESCRIPTION:Interior da Igreja de Matias. Chegue às 8:30 para fotografar o telhado colorido e o Bastião dos Pescadores ainda vazios.
+DESCRIPTION:Interior da Igreja de Matias (pedido 753775\, ingresso em PDF no e-mail\; abre às 9:00). Chegue às 8:30 para fotografar o telhado colorido e o Bastião dos Pescadores ainda vazios.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Matthias Church — visita interna
 TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:st-2027-01-01-0@europa-app
+DTSTAMP:20261124T000000Z
+DTSTART:20270101T051500Z
+DTEND:20270101T061500Z
+SUMMARY:🚌 Ônibus Budapeste → Viena (FlixBus)
+DESCRIPTION:FlixBus nº 3420739689 • sai 06:15 da rodoviária Budapest Népliget • chega 09:40 na Vienna Central Station (Wien Hbf)\, colada no hotel.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚌 Ônibus Budapeste → Viena (FlixBus)
+TRIGGER:-PT90M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -548,6 +561,19 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Documentation Center
 TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:st-2027-01-05-3@europa-app
+DTSTAMP:20261124T000000Z
+DTSTART:20270105T203000Z
+DTEND:20270105T213000Z
+SUMMARY:🚌 Ônibus Nuremberg → Munique (FlixBus)
+DESCRIPTION:FlixBus nº 3420740613 • sai 21:30 da rodoviária Willy-Brandt-Platz (ao lado da Nürnberg Hbf) • chega 23:35 no ZOB de Munique (Hackerbrücke).
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚌 Ônibus Nuremberg → Munique (FlixBus)
+TRIGGER:-PT90M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
