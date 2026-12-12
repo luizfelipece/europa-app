@@ -369,6 +369,19 @@ TRIGGER:-PT45M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:st-2026-12-28-0@europa-app
+DTSTAMP:20261124T000000Z
+DTSTART:20261228T051000Z
+DTEND:20261228T061000Z
+SUMMARY:🚌 Ônibus Cracóvia → Zakopane (Szwagropol)
+DESCRIPTION:Szwagropol\, reserva 1492832 • sai 06:10 da rodoviária MDA (a pé do hotel) • chega ~08:20 em Zakopane. Bilhetes no e-mail (bok@szwagropol.pl).
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚌 Ônibus Cracóvia → Zakopane (Szwagropol)
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:st-2026-12-28-1@europa-app
 DTSTAMP:20261124T000000Z
 DTSTART:20261228T080000Z
@@ -379,6 +392,32 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Kasprowy Wierch
 TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:st-2026-12-28-5@europa-app
+DTSTAMP:20261124T000000Z
+DTSTART:20261228T195000Z
+DTEND:20261228T205000Z
+SUMMARY:🚌 Ônibus Zakopane → Cracóvia (Szwagropol)
+DESCRIPTION:Szwagropol\, reserva 1492832 • sai 20:50 da rodoviária de Zakopane • chega ~23:00 na rodoviária MDA. Durma cedo: no dia 29 o ônibus para Auschwitz sai às 06:15.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚌 Ônibus Zakopane → Cracóvia (Szwagropol)
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:st-2026-12-29-bus@europa-app
+DTSTAMP:20261124T000000Z
+DTSTART:20261229T051500Z
+DTEND:20261229T061500Z
+SUMMARY:🚌 Ônibus Cracóvia → Auschwitz (Lajkonik)
+DESCRIPTION:Lajkonik • sai 06:15 da rodoviária MDA\, portão D10 (saiam do hotel às 05:50) • chega 07:40 no museu (Więźniów Oświęcimia 55). O museu pede para entrar na recepção 30 min antes do tour das 08:30 — atra
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🚌 Ônibus Cracóvia → Auschwitz (Lajkonik)
+TRIGGER:-PT90M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
