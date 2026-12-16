@@ -487,6 +487,8 @@
     const d = T.days.find(x => x.date === date), c = d && CITY[d.city];
     stopSpeak();
     openSheet('🚇 Transporte — ' + fmtDay(date), `<div class="note ok"><b>${esc(t.sum)}</b></div>
+      ${(t.buy || []).map(g => `<div class="note" style="margin:8px 0"><b>🎫 Passo a passo — ${esc(g.t)}</b><ol class="small" style="padding-left:20px;line-height:1.5;margin:6px 0 0">${g.s.map(x => `<li style="margin-bottom:4px">${esc(x)}</li>`).join('')}</ol></div>`).join('')}
+      <div class="small" style="margin:10px 0 4px"><b>Detalhes do dia</b></div>
       <ol class="small" style="padding-left:20px;line-height:1.5">${t.steps.map(x => `<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol>
       ${c && c.transport ? `<button class="btn secondary" data-modal="${c.transport}">🚇 Guia completo de transporte de ${esc(c.name)}</button>` : ''}`);
   }

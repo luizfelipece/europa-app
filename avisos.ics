@@ -228,10 +228,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:st-2026-12-23-13@europa-app
 DTSTAMP:20261124T000000Z
-DTSTART:20261223T193000Z
-DTEND:20261223T203000Z
+DTSTART:20261223T194500Z
+DTEND:20261223T204500Z
 SUMMARY:🎟️ Cruzeiro do Sena — Vedettes du Pont Neuf
-DESCRIPTION:Circuito de cerca de 1h\, passando pela Torre Eiffel.
+DESCRIPTION:Embarque no Square du Vert-Galant\, ponta da Île de la Cité\, debaixo do Pont Neuf — chegue até 20:30. 1h de cruzeiro comentado\, passando pela Torre Eiffel iluminada. Voucher nº 2043764.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Cruzeiro do Sena — Vedettes du Pont Neuf
@@ -270,7 +270,7 @@ DTSTAMP:20261124T000000Z
 DTSTART:20261225T080000Z
 DTEND:20261225T090000Z
 SUMMARY:🎟️ Bairro Judeu — Josefov
-DESCRIPTION:Sinagogas e cemitério conforme abertura.
+DESCRIPTION:Ingresso único para as sinagogas Maisel\, Pinkas\, Klausen\, Espanhola e Velha-Nova e o Cemitério Judeu Antigo. Pedido 17520727\, 2 adultos\, um só QR. Vale de 25 a 28/12\; cada local só uma vez. Fecha às 1
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Bairro Judeu — Josefov
@@ -283,7 +283,7 @@ DTSTAMP:20261124T000000Z
 DTSTART:20261225T103000Z
 DTEND:20261225T113000Z
 SUMMARY:🎟️ Prague Castle + St Vitus
-DESCRIPTION:Catedral\, Old Royal Palace\, St George e Golden Lane.
+DESCRIPTION:Ordem da visita: Old Royal Palace → Basílica de São Jorge → Golden Lane e\, por último\, a Catedral de São Vito. No Natal a catedral só abre das 13:00 às 15:30 (última entrada 15:10) por causa das missa
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Prague Castle + St Vitus
@@ -387,7 +387,7 @@ DTSTAMP:20261124T000000Z
 DTSTART:20261228T080000Z
 DTEND:20261228T090000Z
 SUMMARY:🎟️ Kasprowy Wierch
-DESCRIPTION:Teleférico e panorama dos Tatras.
+DESCRIPTION:Teleférico até quase 2.000 m: vista dos Tatras e da fronteira com a Eslováquia. Chegue a Kuźnice ~08:50 (micro-ônibus da rodoviária\, 08:30). Fim de dezembro tem fila — o ideal é ingresso online com ho
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Kasprowy Wierch
