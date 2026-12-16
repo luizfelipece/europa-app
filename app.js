@@ -356,6 +356,14 @@
       `<button class="btn secondary full" style="margin-top:8px" data-goto="ingressos">Ver todos os ingressos</button></div>`;
   }
 
+  function laterCard() {
+    const p = pendingTickets(); if (!p.length) return '';
+    return `<div class="card" style="border-left:5px solid var(--green, #2e7d32)"><h3>🎟️ Ingressos: tudo que dava para comprar antes já está comprado ✅</h3>
+      <div class="small muted">Estes ficam para a viagem — o app avisa no dia:</div>` +
+      p.map(t => `<div class="list-item"><div class="grow"><b>${esc(t.name.split('—').slice(1).join('—').trim())}</b><div class="small muted">${esc(t.label || '')}</div></div></div>`).join('') +
+      `<button class="btn secondary full" style="margin-top:8px" data-goto="ingressos">Ver todos os ingressos</button></div>`;
+  }
+
   /* ---------------- AGORA ---------------- */
   function renderAgora() {
     const n = now(), today = ymd(n);
@@ -363,13 +371,13 @@
     let h = '';
     if (today < first.date) {
       const dd = Math.ceil((new Date(first.date + 'T00:00') - new Date(today + 'T00:00')) / 864e5);
-      const ck = T.tips.checklist, okc = ck.filter(c => getItem('check:' + c.id)).length;
+      const ck = T.tips.checklist, okc = ck.filter(c => c.done || getItem('check:' + c.id)).length;
       h += `<div class="card"><div class="kicker">Contagem regressiva</div><div class="big">${dd} dia${dd > 1 ? 's' : ''}</div><div class="muted">para 19/12 — chegada em Londres</div></div>`;
       h += tplanBtn();
       h += tripAlert();
-      h += pendingCard(6);
+      h += laterCard();
       h += `<div class="card"><h2>Antes de viajar</h2><div class="progress">${okc} de ${ck.length} feitos</div>` +
-        ck.map(c => `<label class="check" style="color:var(--ink)"><input type="checkbox" data-check="${c.id}" ${getItem('check:' + c.id) ? 'checked' : ''}> ${esc(c.t)}</label>`).join('') + '</div>';
+        ck.map(c => c.done ? `<label class="check" style="color:var(--muted)"><input type="checkbox" checked disabled> ✅ ${esc(c.t)}</label>` : `<label class="check" style="color:var(--ink)"><input type="checkbox" data-check="${c.id}" ${getItem('check:' + c.id) ? 'checked' : ''}> ${esc(c.t)}</label>`).join('') + '</div>';
       h += wxCard();
       h += `<div class="card"><h3>Primeiro dia</h3>${stopCard(first, first.stops[0])}</div>`;
     } else if (today > last.date) {
@@ -656,8 +664,8 @@
       T.cities.map(c => `<button class="chip ${dicasCity === c.id ? 'active' : ''}" data-dcity="${c.id}">${c.flag} ${esc(c.name)}</button>`).join('') + '</div>';
     if (!dicasCity) {
       tp.general.forEach(g => h += `<div class="card"><h3>${esc(g.title)}</h3><div class="small">${g.body}</div></div>`);
-      const ck = tp.checklist, okc = ck.filter(c => getItem('check:' + c.id)).length;
-      h += `<div class="card"><h3>✅ Antes de viajar <span class="progress small">${okc}/${ck.length}</span></h3>` + ck.map(c => `<label class="check" style="color:var(--ink)"><input type="checkbox" data-check="${c.id}" ${getItem('check:' + c.id) ? 'checked' : ''}> ${esc(c.t)}</label>`).join('') + '</div>';
+      const ck = tp.checklist, okc = ck.filter(c => c.done || getItem('check:' + c.id)).length;
+      h += `<div class="card"><h3>✅ Antes de viajar <span class="progress small">${okc}/${ck.length}</span></h3>` + ck.map(c => c.done ? `<label class="check" style="color:var(--muted)"><input type="checkbox" checked disabled> ✅ ${esc(c.t)}</label>` : `<label class="check" style="color:var(--ink)"><input type="checkbox" data-check="${c.id}" ${getItem('check:' + c.id) ? 'checked' : ''}> ${esc(c.t)}</label>`).join('') + '</div>';
       h += `<div class="card"><h3>🛠️ Correções desta versão</h3><ul class="small">${T.fixes.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>`;
     } else {
       const c = CITY[dicasCity];
