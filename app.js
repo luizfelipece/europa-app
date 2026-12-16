@@ -365,6 +365,7 @@
       const dd = Math.ceil((new Date(first.date + 'T00:00') - new Date(today + 'T00:00')) / 864e5);
       const ck = T.tips.checklist, okc = ck.filter(c => getItem('check:' + c.id)).length;
       h += `<div class="card"><div class="kicker">Contagem regressiva</div><div class="big">${dd} dia${dd > 1 ? 's' : ''}</div><div class="muted">para 19/12 — chegada em Londres</div></div>`;
+      h += tplanBtn();
       h += tripAlert();
       h += pendingCard(6);
       h += `<div class="card"><h2>Antes de viajar</h2><div class="progress">${okc} de ${ck.length} feitos</div>` +
@@ -398,6 +399,7 @@
         h += `<div class="kicker" style="margin:14px 2px 4px">Próximo • ${when}</div>${stopCard(next.day, next.s)}`;
       }
       h += transitAlert();
+      h += tplanBtn();
       h += tripAlert();
       h += wxCard();
       if (city && HI[city.id]) h += hotelCard(HI[city.id], true);
@@ -480,6 +482,46 @@
   }
 
 
+
+  /* ---------------- PLANO DE TRANSPORTE (o que comprar, em qual celular) ---------------- */
+  const TPLAN = [
+    [1,'2026-12-19','19 a 21/12','🇬🇧 Londres','Nada a comprar: encoste na entrada e na saída','Carteira (Apple Pay)','Londres'],
+    [1,'2026-12-22','22/12, de manhã','🇫🇷 Paris','Navigo Jour (€12,30 cada)','Carteira → cartão Navigo','Paris'],
+    [1,'2026-12-23','23/12, de manhã','🇫🇷 Paris','Navigo Jour (outro)','Carteira → cartão Navigo','Paris'],
+    [1,'2026-12-30','30/12, antes de cada viagem','🇭🇺 Budapeste','Bilhete simples (500 HUF) + validar','BudapestGO','Budapeste'],
+    [1,'2026-12-31','31/12, ~8:15','🇭🇺 Budapeste','Passe de 24 h','BudapestGO','Budapeste'],
+    [0,'2026-12-24','24/12, ao chegar','🇨🇿 Praga','Só ATIVAR os 2 passes (já comprados)','PID Lítačka','Praga'],
+    [0,'2026-12-27','27 a 29/12, no ponto, a cada viagem','🇵🇱 Cracóvia','Bilhete 30 min, quantidade 2','Jakdojade','Cracóvia'],
+    [0,'2026-12-29','29/12, antes de embarcar','🚆 Auschwitz / Wieliczka','Trem, quantidade 2','Jakdojade (aba Railway)','Trens'],
+    [0,'2027-01-01','01/01, antes do 1º metrô','🇦🇹 Viena','Passe 72 h — 2, com o nome de cada','WienMobil','Viena'],
+    [0,'2027-01-03','03/01, antes do trem','🇸🇰 Bratislava','Bratislava-Ticket — 2','ÖBB Tickets','Bratislava'],
+    [0,'2027-01-04','04/01, de manhã','🇩🇪 Nuremberg','TagesTicket Plus — 1 vale para os dois','VGN','Nuremberg'],
+    [0,'2027-01-05','05/01, de manhã','🇩🇪 Nuremberg','TagesTicket Plus (outro)','VGN','Nuremberg'],
+    [0,'2027-01-05','05/01, antes da S-Bahn','🇩🇪 Munique','2 bilhetes simples até o aeroporto','MVV','Munique'],
+  ];
+  function tplanRow(r, i) {
+    return `<div class="list-item" data-tbuy="${i}" style="cursor:pointer"><div class="grow"><b>${esc(r[3])}</b> — ${esc(r[4])}
+      <div class="small muted">🕒 ${esc(r[2])} • 📱 ${esc(r[5])}</div></div><div style="font-size:20px">›</div></div>`;
+  }
+  function openTPlan() {
+    stopSpeak();
+    const rows = TPLAN.map((r, i) => [r, i]);
+    openSheet('🎫 Transportes — o que comprar', `<div class="note">Toque em um item para ver o passo a passo de compra.</div>
+      <h3 style="margin:12px 0 4px">📱 Celulares separados</h3><div class="small muted">Cada um compra/usa no próprio celular.</div>
+      ${rows.filter(x => x[0][0]).map(x => tplanRow(x[0], x[1])).join('')}
+      <h3 style="margin:16px 0 4px">👫 Mesmo celular</h3><div class="small muted">O Luiz compra para os dois — andem juntos.</div>
+      ${rows.filter(x => !x[0][0]).map(x => tplanRow(x[0], x[1])).join('')}
+      <div class="note" style="margin-top:12px"><b>Nada a comprar:</b> Zakopane (ônibus já comprados; local em dinheiro ou Bolt) e os Ubers (já reservados).</div>
+      <div class="note warn" style="margin-top:8px"><b>A Andreza precisa ter no celular dela:</b> cartão de crédito na Carteira (Londres), cartão Navigo na Carteira (Paris) e o app BudapestGO instalado e cadastrado.</div>`);
+  }
+  function openTBuy(i) {
+    const r = TPLAN[i]; if (!r) return;
+    const g = (((T.transit || {})[r[1]] || {}).buy || []).find(b => b.t.includes(r[6]));
+    openSheet('🎫 ' + (g ? g.t : r[3]), `<div class="note ok"><b>${esc(r[3])}</b> — ${esc(r[4])}<div class="small">🕒 ${esc(r[2])} • 📱 ${esc(r[5])} • ${r[0] ? 'cada um no seu celular' : 'mesmo celular, para os dois'}</div></div>
+      ${g ? `<ol class="small" style="padding-left:20px;line-height:1.5;margin:10px 0">${g.s.map(x => `<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol>` : ''}
+      <button class="btn secondary full" data-tplan="1">← Voltar à lista</button>`);
+  }
+  function tplanBtn() { return `<button class="btn full transit-btn" data-tplan="1">🎫 Transportes — o que comprar, quando e em qual app<small>Lista de toda a viagem, com o passo a passo de cada compra</small></button>`; }
 
   /* ---------------- TRANSPORTE DO DIA ---------------- */
   function openTransit(date) {
@@ -892,6 +934,8 @@
     const em = e.target.closest('[data-emerg]'); if (em) { openEmerg(em.dataset.emerg); return; }
     const sr = e.target.closest('[data-star]'); if (sr) { const v = Object.assign({}, getItem('diary:' + sr.dataset.star) || {}); v.r = +sr.dataset.n; setItem('diary:' + sr.dataset.star, v); render(); return; }
     const dp = e.target.closest('[data-delpre]'); if (dp) { if (!confirm('Tirar este item da lista?')) return; const k = dp.dataset.delpre; if (k.startsWith('pre:')) setItem(k, null, true); else setItem('prehide:' + k, true); render(); return; }
+    const tpl = e.target.closest('[data-tplan]'); if (tpl) { openTPlan(); return; }
+    const tbu = e.target.closest('[data-tbuy]'); if (tbu) { openTBuy(+tbu.dataset.tbuy); return; }
     const trn = e.target.closest('[data-transit]'); if (trn) { openTransit(trn.dataset.transit); return; }
     const cc = e.target.closest('[data-ccode]'); if (cc) { try { await navigator.clipboard.writeText(cc.dataset.ccode); toast('Código copiado: ' + cc.dataset.ccode); } catch (x) { toast(cc.dataset.ccode); } return; }
     const tf = e.target.closest('[data-tfile]'); if (tf) { openTicketFile(tf.dataset.tfile, +tf.dataset.tidx); return; }
