@@ -501,7 +501,7 @@
     [0,'2026-12-24','24/12, ao chegar','🇨🇿 Praga','Só ATIVAR os 2 passes (já comprados)','PID Lítačka','Praga'],
     [0,'2026-12-27','27 a 29/12, no ponto, a cada viagem','🇵🇱 Cracóvia','Bilhete 30 min, quantidade 2','Jakdojade','Cracóvia'],
     [0,'2026-12-29','29/12, antes de embarcar','🚆 Auschwitz / Wieliczka','Trem, quantidade 2','Jakdojade (aba Railway)','Trens'],
-    [0,'2027-01-01','01/01, antes do 1º metrô','🇦🇹 Viena','Passe 72 h — 2, com o nome de cada','WienMobil','Viena'],
+    [0,'2027-01-01','✅ JÁ COMPRADO','🇦🇹 Viena','Passe 7 dias — 2 (um em nome de cada), válidos 01–08/01','WienMobil','Viena'],
     [0,'2027-01-03','03/01, antes do trem','🇸🇰 Bratislava','Bratislava-Ticket — 2','ÖBB Tickets','Bratislava'],
     [0,'2027-01-04','04/01, de manhã','🇩🇪 Nuremberg','TagesTicket Plus — 1 vale para os dois','VGN','Nuremberg'],
     [0,'2027-01-05','05/01, de manhã','🇩🇪 Nuremberg','TagesTicket Plus (outro)','VGN','Nuremberg'],
