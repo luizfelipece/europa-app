@@ -1,4 +1,4 @@
-const CACHE = 'eu26-v60-3';
+const CACHE = 'eu26-v60-4';
 const FILES = ['./',
   'index.html',
   'styles.css',
@@ -32,8 +32,10 @@ const FILES = ['./',
   'tickets/4c23b2251838.bin',
   'tickets/52974deafc12.bin',
   'tickets/538d179e0870.bin',
+  'tickets/584a0d719f1c.bin',
   'tickets/59183db55e92.bin',
   'tickets/5a6fc87b9e0c.bin',
+  'tickets/5e37584a05d4.bin',
   'tickets/61082b8e9729.bin',
   'tickets/63007758b9bf.bin',
   'tickets/641f1ee830e7.bin',
