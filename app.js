@@ -552,13 +552,14 @@
     const n = now(), dep = new Date(t.dep);
     const open = t.ckh ? new Date(dep.getTime() - t.ckh * 36e5) : null;
     if (n > dep) return { k: 'done', txt: 'Já foi ✓' };
+    if (t.ckdone) return { k: 'ok', txt: t.ckdone };
     if (open && n >= open) return { k: 'open', txt: '✅ Check-in ABERTO — faça agora' };
     if (open) { const dd = Math.ceil((open - n) / 864e5); return { k: 'wait', txt: dd <= 1 ? 'Check-in abre em menos de 1 dia' : `Check-in abre em ${dd} dias` }; }
     const dd = Math.ceil((dep - n) / 864e5); return { k: 'wait', txt: dd <= 1 ? 'É hoje/amanhã' : `Faltam ${dd} dias` };
   }
   function tripCard(t) {
     const st = tripState(t), note = getItem('tripnote:' + t.id) || '';
-    const col = st.k === 'open' ? 'var(--green,#1a7f37)' : st.k === 'done' ? 'var(--muted,#888)' : 'var(--ink)';
+    const col = (st.k === 'open' || st.k === 'ok') ? 'var(--green,#1a7f37)' : st.k === 'done' ? 'var(--muted,#888)' : 'var(--ink)';
     return `<div class="card"><h3>${t.icon} ${esc(t.title)}</h3>
       <div class="small muted">${esc(t.co)}</div>
       <div class="row wrap" style="margin:8px 0;align-items:center">${t.code.split(' • ').map(c => `<span class="big" style="font-size:22px;letter-spacing:1px">${esc(c)}</span>
@@ -568,7 +569,8 @@
       <div class="small muted">👥 ${t.pax.map(esc).join(' • ')}</div>
       <div class="small muted">🧳 ${esc(t.bag)}</div>
       <ul class="small" style="margin:8px 0;padding-left:18px">${t.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-      ${t.ckurl ? `<a class="btn ${st.k === 'open' ? '' : 'secondary'}" href="${t.ckurl}" target="_blank" rel="noopener">Fazer check-in →</a>` : ''}
+      ${t.bp ? `<div class="row wrap" style="gap:8px"><button class="btn" data-tfile="${t.bp}" data-tidx="0">🎫 Cartão de embarque — Luiz</button><button class="btn" data-tfile="${t.bp}" data-tidx="1">🎫 Cartão de embarque — Andreza</button></div>` : ''}
+      ${t.ckurl && !t.ckdone ? `<a class="btn ${st.k === 'open' ? '' : 'secondary'}" href="${t.ckurl}" target="_blank" rel="noopener">Fazer check-in →</a>` : ''}
       <label class="small muted" style="display:block;margin-top:8px">📝 Anotação (assento, código extra…)
         <input type="text" data-tripnote="${t.id}" value="${esc(note)}" style="width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #ccc"></label></div>`;
   }

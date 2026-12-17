@@ -1,4 +1,4 @@
-const CACHE = 'eu26-v60-4';
+const CACHE = 'eu26-v60-5';
 const FILES = ['./',
   'index.html',
   'styles.css',
