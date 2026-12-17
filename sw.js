@@ -1,4 +1,4 @@
-const CACHE = 'eu26-v60-6';
+const CACHE = 'eu26-v60-7';
 const FILES = ['./',
   'index.html',
   'styles.css',
@@ -71,7 +71,7 @@ const FILES = ['./',
   'tickets/f01657cb6e07.bin',
   'tickets/fcf0201f9803.bin',
   'tickets/fd90ae423216.bin'];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(f, { cache: 'reload' }).then(r => { if (!r.ok) throw new Error(f); return c.put(f, r); })))).then(() => self.skipWaiting())));
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.map(f => fetch(f, { cache: 'reload' }).then(r => { if (r.ok) return c.put(f, r); }))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
 self.addEventListener('fetch', e => {
