@@ -281,16 +281,18 @@
   let speakQueue = [], speakingKey = null;
   function sayBtn(k) { return document.querySelector('[data-say="' + k + '"]') || document.querySelector('[data-hsay="' + k + '"]'); }
   function setSayLabel(k, on) { const b = k != null && sayBtn(k); if (b) b.textContent = on ? '⏹ Parar' : b.dataset.label; }
-  function stopSpeak() { if (synth) synth.cancel(); speakQueue = []; setSayLabel(speakingKey, false); speakingKey = null; }
+  function stopSpeak() { if (synth && (synth.speaking || synth.pending)) synth.cancel(); speakQueue = []; setSayLabel(speakingKey, false); speakingKey = null; }
   function speakChunks(text, key) {
     stopSpeak(); if (!synth) { toast('Este celular não tem leitura em voz'); return; }
+    try { synth.resume(); } catch (e) {}
+    setTimeout(() => { if (speakingKey === key && !synth.speaking) toast('Sem som? Tire o iPhone do modo silencioso (botão lateral) e aumente o volume'); }, 2500);
     speakQueue = text.match(/[^.!?]+[.!?]*/g) || [text];
     speakingKey = key; setSayLabel(key, true);
     const next = () => {
       if (!speakQueue.length) { setSayLabel(speakingKey, false); speakingKey = null; return; }
       const u = new SpeechSynthesisUtterance(speakQueue.shift().trim());
       u.lang = 'pt-BR'; const v = ptVoice(); if (v) u.voice = v; u.rate = 1.0;
-      u.onend = next; u.onerror = next; synth.speak(u);
+      u.onend = next; u.onerror = (e) => { if (e && e.error === 'interrupted') return; next(); }; synth.speak(u);
     };
     next();
   }
