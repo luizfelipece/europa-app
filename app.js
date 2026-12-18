@@ -291,8 +291,8 @@
     const next = () => {
       if (!speakQueue.length) { setSayLabel(speakingKey, false); speakingKey = null; return; }
       const u = new SpeechSynthesisUtterance(speakQueue.shift().trim());
-      u.lang = 'pt-BR'; const v = ptVoice(); if (v) u.voice = v; u.rate = 1.0;
-      u.onend = next; u.onerror = (e) => { if (e && e.error === 'interrupted') return; next(); }; synth.speak(u);
+      u.lang = 'pt-BR'; if (!/iPhone|iPad|Macintosh/.test(navigator.userAgent)) { const v = ptVoice(); if (v) u.voice = v; } u.rate = 1.0; u.volume = 1;
+      u.onend = next; u.onerror = (e) => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; toast('Erro de voz: ' + (e && e.error || '?')); speakQueue = []; next(); }; synth.speak(u);
     };
     next();
   }
